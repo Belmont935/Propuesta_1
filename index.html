@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Airbnb - Red de Invitados</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root { 
+            --airbnb-red: #FF5A5F; 
+            --dark-gray: #484848; 
+            --light-gray: #717171;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body { 
+            font-family: 'Segoe UI', 'Roboto', sans-serif; 
+            background: radial-gradient(circle at center, #ffffff 0%, #f0f0f0 100%);
+            color: var(--dark-gray); 
+            margin: 0; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            overflow: hidden; 
+            text-align: center; 
+            padding: 20px; 
+            box-sizing: border-box;
+        }
+
+        .glass-card { 
+            background: var(--glass-bg);
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            animation: cardIn 1s ease-out forwards;
+        }
+
+        h1 { font-size: 1.7rem; color: var(--dark-gray); margin-bottom: 0.5rem; font-weight: 700; }
+        h2 { font-size: 1.1rem; color: var(--light-gray); font-weight: 400; margin-bottom: 2rem; }
+        p { font-size: 1.1rem; line-height: 1.6; color: #555; margin-bottom: 2rem; }
+
+        .propuesta-text { font-size: 1.5rem; font-weight: 700; color: var(--airbnb-red); margin: 2rem 0; }
+        
+        .log-oficial {
+            margin-top: 2rem;
+            padding: 15px;
+            border-top: 1px dashed #ccc;
+            color: var(--light-gray);
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .mensaje-final-p { font-size: 1.25rem; font-weight: 500; line-height: 1.5; color: var(--dark-gray); }
+
+        .btn-container { margin-top: 30px; position: relative; height: 60px; }
+        button { 
+            padding: 16px 36px; font-size: 1.1rem; border-radius: 12px; border: none; 
+            cursor: pointer; font-weight: 600; transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: absolute; left: 50%; transform: translateX(-50%);
+        }
+
+        .btn-primary { background-color: var(--airbnb-red); color: white; width: 80%; z-index: 2; }
+        .btn-secondary { background-color: #f7f7f7; color: var(--light-gray); border: 1px solid #ddd; width: 60%; top: 70px; }
+        
+        #btnDownload {
+            position: relative;
+            margin-top: 20px;
+            top: 0;
+            left: 0;
+            transform: none;
+            background-color: var(--dark-gray);
+            font-size: 0.8rem;
+            padding: 10px 20px;
+            width: auto;
+        }
+
+        @keyframes cardIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .fade-out { animation: fadeOut 0.5s ease-out forwards; }
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        @keyframes fadeOut { to { opacity: 0; transform: translateY(-10px); display: none; } }
+    </style>
+</head>
+<body>
+
+<div class="glass-card" id="main-card">
+    <div id="pantalla1">
+        <div style="font-size: 3rem; color: var(--airbnb-red); margin-bottom: 1rem;">📶</div>
+        <h1>Conexión de Red</h1>
+        <h2>SECRT815</h2>
+        <p>Así que buscás conexión... pues antes de continuar hay algo que quiero pedirte, es algo muy importante y que significa mucho para mí.</p>
+        <div class="btn-container">
+            <button class="btn-primary" onclick="siguiente()">Continuar</button>
+        </div>
+    </div>
+
+    <div id="pantalla2" style="display: none;">
+        <p>Desde que te conocí has hecho de mis días algo más alegre, me has ayudado a encontrar la felicidad en la vida y me has hecho el hombre más feliz así que hoy muy a mi manera te quiero preguntar...</p>
+        <div class="propuesta-text">¿Serías mi novia oficial, oficialmente mi vida?</div>
+        <div class="btn-container" style="height: 130px;">
+            <button id="btnSi" class="btn-primary" onclick="finalizar()">¡Sí!</button>
+            <button id="btnNo" class="btn-secondary" onmouseover="huir(this)">No</button>
+        </div>
+    </div>
+
+    <div id="pantalla3" style="display: none;">
+        <div id="capture-area"> <div style="font-size: 3.5rem; margin-bottom: 1.5rem;">❤️</div>
+            <p class="mensaje-final-p">Gracias por permitirme ser tu pareja, gracias por elegirme día a día.</p>
+            <p class="mensaje-final-p" style="color: var(--airbnb-red); font-weight: 700;">Me encargaré de hacerte sentir la mujer más amada, Ashly, tu eres la dueña de mi corazón.</p>
+            <div id="logRegistro" class="log-oficial"></div>
+        </div>
+        
+        <button id="btnDownload" class="btn-primary" onclick="descargarImagen()" style="display:none;">Descargar Recuerdo ✨</button>
+    </div>
+</div>
+
+<script>
+    function siguiente() {
+        const p1 = document.getElementById('pantalla1');
+        const p2 = document.getElementById('pantalla2');
+        p1.classList.add('fade-out');
+        setTimeout(() => { p1.style.display = 'none'; p2.style.display = 'block'; p2.classList.add('fade-in'); }, 500);
+    }
+
+    function huir(btn) {
+        const card = document.getElementById('main-card');
+        const cardRect = card.getBoundingClientRect();
+        const maxX = cardRect.width - btn.offsetWidth - 40;
+        const maxY = cardRect.height - btn.offsetHeight - 40;
+        btn.style.position = 'absolute';
+        btn.style.left = Math.max(20, Math.random() * maxX) + 'px';
+        btn.style.top = Math.max(20, Math.random() * maxY) + 'px';
+        btn.style.transform = 'none';
+    }
+
+    function finalizar() {
+        const p2 = document.getElementById('pantalla2');
+        const p3 = document.getElementById('pantalla3');
+        const ahora = new Date();
+        const opciones = { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+        const fechaFormateada = ahora.toLocaleDateString('es-ES', opciones).replace(',', ' |');
+
+        p2.classList.add('fade-out');
+        
+        setTimeout(() => {
+            p2.style.display = 'none';
+            p3.style.display = 'block';
+            p3.classList.add('fade-in');
+            document.getElementById('logRegistro').innerHTML = `Oficialmente novios desde:<br><strong>${fechaFormateada} HS</strong>`;
+            
+            // Mostrar botón de descarga después de un momento
+            setTimeout(() => {
+                document.getElementById('btnDownload').style.display = 'inline-block';
+            }, 1000);
+        }, 500);
+    }
+
+    function descargarImagen() {
+        const area = document.getElementById('capture-area');
+        html2canvas(area, {
+            backgroundColor: "#ffffff",
+            scale: 2 // Mayor calidad
+        }).then(canvas => {
+            const link = document.createElement('a');
+            link.download = 'Nuestro_Comienzo_Ashly_y_Tonny.png';
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        });
+    }
+</script>
+
+</body>
+</html>
